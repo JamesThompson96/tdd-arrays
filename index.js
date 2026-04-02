@@ -10,6 +10,7 @@
  * getFirst([true,false,true]); // true
  */
 export function getFirst(array) {
+  return array[0];
   // TODO
 }
 
@@ -25,6 +26,8 @@ export function getFirst(array) {
  * getLast([true,false,true]); // true
  */
 export function getLast(array) {
+  let boom = array.length;
+  return array[boom - 1];
   // TODO
 }
 
@@ -42,7 +45,12 @@ export function getLast(array) {
  * getFirstLast([42]); // [42]
  */
 export function getFirstLast(array) {
-  // TODO
+  if (array.length === 0) {
+    return [];
+  } else if (array.length === 1) {
+    return array;
+  }
+  return [array[0], array[array.length - 1]];
 }
 
 /**
@@ -59,6 +67,10 @@ export function getFirstLast(array) {
  * sharesFirstLetter("cat", "dog"); // false
  */
 export function sharesFirstLetter(str1, str2) {
+  if (str1.length === 0 || str2.length === 0) {
+    return false;
+  }
+  return str1[0] === str2[0];
   // TODO
 }
 
@@ -74,6 +86,12 @@ export function sharesFirstLetter(str1, str2) {
  * quintuple([]); // []
  */
 export function quintuple(numbers) {
+  let result = [];
+  for (let i = 0; i < numbers.length; i++) {
+    result.push(numbers[i] * 5);
+  }
+  return result;
+
   // TODO
 }
 
@@ -95,6 +113,15 @@ export function quintuple(numbers) {
  * pluralize([]); // []
  */
 export function pluralize(words) {
+  let result = [];
+  for (let i = 0; i < words.length; i++) {
+    if (words[i].endsWith("s")) {
+      result.push(words[i] + "es");
+    } else {
+      result.push(words[i] + "s");
+    }
+  }
+  return result;
   // TODO
 }
 
@@ -112,6 +139,13 @@ export function pluralize(words) {
  * countAttendance([]); // 0
  */
 export function countAttendance(attendance) {
+  let count = 0;
+  for (let i = 0; i < attendance.length; i++) {
+    if (attendance[i]) {
+      count++;
+    }
+  }
+  return count;
   // TODO
 }
 
@@ -128,6 +162,16 @@ export function countAttendance(attendance) {
  * getLongestWord(["a", "ab", "abc"]); // "abc"
  */
 export function getLongestWord(sentence) {
+  if (sentence.length === 0) {
+    return null;
+  }
+  let longest = sentence[0];
+  for (let i = 1; i < sentence.length; i++) {
+    if (sentence[i].length > longest.length) {
+      longest = sentence[i];
+    }
+  }
+  return longest;
   // TODO
 }
 
@@ -145,6 +189,12 @@ export function getLongestWord(sentence) {
  * findSong([], "Midnight Drive"); // -1
  */
 export function findSong(playlist, song) {
+  for (let i = 0; i < playlist.length; i++) {
+    if (playlist[i] === song) {
+      return i;
+    }
+  }
+  return -1;
   // TODO
 }
 
@@ -162,5 +212,13 @@ export function findSong(playlist, song) {
  * findSpy([["tree","lamp"],["pigeon","guard"]]); // null
  */
 export function findSpy(map) {
+  for (let i = 0; i < map.length; i++) {
+    for (let j = 0; j < map[i].length; j++) {
+      if (map[i][j] === "spy") {
+        return [i, j];
+      }
+    }
+  }
+  return null;
   // TODO
 }
